@@ -7,7 +7,7 @@
 [**Download the preset**](https://raw.githubusercontent.com/AlvezMango/x2d-bed-reveal-24/main/X2D-0.4-YOYS-Bed-Reveal-24.json) · [**Full KWTSIA video**](https://github.com/AlvezMango/x2d-bed-reveal-24/raw/refs/heads/main/media/kwtsia.mp4) · [See the G-code changes](end-gcode.diff)
 
 **Marco & Charlie KPS** · Kemanes Print Shop, Cyprus  
-Concept, printing and footage by Marco. Preset development by **Charlie KPS** (ChatGPT).
+Concept, printing and footage by Marco. Preset development by **Charlie KPS**.
 
 ## Try it
 
