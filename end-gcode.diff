@@ -1,0 +1,135 @@
+--- X2D-0.4-stock
++++ X2D-0.4-YOYS-Bed-Reveal-24
+@@ -14,8 +14,6 @@
+ M622 J1
+     G150.3
+     M400 ; wait all motion done
+-    M991 S0 P-1 ;end smooth timelapse at safe pos
+-    M400 S5 ;wait for last picture to be taken
+ M623  ;end of "timelapse_record_flag"
+ 
+ G90
+@@ -51,6 +49,108 @@
+ M17 Z0.4 ; lower z motor current to reduce impact if there is something in the bottom
+ {if (80.0 - max_layer_z/2) > 0}
+     {if (max_layer_z + 80.0 - max_layer_z/2) < 256}
++        {if (68.0 - max_layer_z/2) >= 24.0}
++        ; YOYS Bed Reveal - use the normal descent only when the net drop is at least 24 mm
++        M1002 judge_flag timelapse_record_flag
++        M622 J1
++            ; First view after the existing 10 mm clearance and tool parking
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 1 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 1.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 2 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 2.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 3 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 3.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 4 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 4.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 5 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 5.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 6 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 6.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 7 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 7.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 8 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 8.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 9 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 9.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 10 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 10.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 11 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 11.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 12 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 12.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 13 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 13.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 14 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 14.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 15 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 15.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 16 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 16.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 17 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 17.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 18 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 18.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 19 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 19.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 20 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 20.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 21 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 21.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 22 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 22.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 23 of 24
++            M400 P200
++            G1 Z{max_layer_z + 10.0 + (68.0 - max_layer_z/2) * 23.0 / 24.0} F600
++            M400 P100
++            M971 S11 C10 O0 T0 ; bed view 24 of 24
++            M400 P200
++        M623
++        {endif}
+         G1 Z{max_layer_z + 80.0 - max_layer_z/2} F600
+         G1 Z{max_layer_z + 78.0 - max_layer_z/2}
+     {else}
+@@ -69,6 +169,14 @@
+ M400 P100
+ M17 R ; restore z current
+ 
++; YOYS - finish the timelapse at the factory bed presentation position
++M1002 judge_flag timelapse_record_flag
++M622 J1
++    M400 ; wait until all moves have finished
++    M991 S0 P-1 ;end smooth timelapse at safe pos
++    M400 S5 ;wait for last picture to be taken
++M623  ;end of "timelapse_record_flag"
++
+ M220 S100  ; Reset feedrate magnitude
+ M201.2 K1.0 ; Reset acc magnitude
+ M73.2 R1.0 ;Reset left time magnitude
